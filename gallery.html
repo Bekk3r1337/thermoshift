@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Галерея схем — ThermoShift</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+    <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2"  y="2"  width="10" height="10" rx="2" fill="#A855F7"/>
+  <rect x="14" y="2"  width="10" height="10" rx="2" fill="#8B33F5"/>
+  <rect x="2"  y="14" width="10" height="10" rx="2" fill="#9F3BFF"/>
+  <rect x="14" y="14" width="10" height="10" rx="2" fill="#B46AFF"/>
+</svg>
+
+        <span class="logo-text">ThermoShift</span>
+    </div>
+    <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="generator.html" class="nav-link">Генератор схем</a>
+        <a href="gallery.html" class="nav-link active">Галерея</a>
+    </nav>
+</header>
+
+<main class="page">
+    <h1>Галерея схем</h1>
+	<div class="submit-block">
+    <p>
+        Хочешь, чтобы твоя схема появилась в галерее?  
+        Отправь её мне в Telegram 💜
+    </p>
+
+    <a href="https://t.me/MrZerrix" target="_blank" class="btn btn-primary submit-btn">
+        Отправить свою схему
+    </a>
+</div>
+    <p class="page-subtitle">
+        Коллекция готовых схем для термомозаики: Мику Фиолетовой Смены, персонажи склада, коробки Wildberries и многое другое.
+    </p>
+
+   <div class="cards-grid">
+
+        <!-- === Карточка схемы: Мику 29×29 === -->
+        <div class="scheme-card">
+            <div class="scheme-thumb">
+                <img src="schemes/miku_29x29.png" alt="Мику Фиолетовой Смены — 29×29" />
+            </div>
+
+            <div class="scheme-info">
+                <h3 class="scheme-title">Мику Фиолетовой Смены</h3>
+                <p class="scheme-meta">
+                    Размер: <strong>29×29</strong><br>
+                    Палитра: <strong>Hama MIDI</strong><br>
+                    Бусин: <strong>841</strong>
+                </p>
+
+                <div class="scheme-actions">
+                    <a href="schemes/miku_29x29.png" download class="btn btn-primary small">Скачать PNG</a>
+                    <a href="schemes/miku_29x29.pdf" class="btn btn-secondary small">PDF</a>
+                    <a href="generator.html" class="btn btn-ghost small">Открыть в генераторе</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Плейсхолдер следующей схемы === -->
+        <div class="scheme-card placeholder">
+            <div class="scheme-info">
+                <h3 class="scheme-title">Скоро тут появится новая схема 👀</h3>
+                <p class="scheme-meta">Добавлю следующую — коробку Wildberries 29×29 💜</p>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>© <span id="year"></span> ThermoShift · галерея схем</p>
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

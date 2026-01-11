@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Генератор схем термомозаики — ThermoShift</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+    <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2"  y="2"  width="10" height="10" rx="2" fill="#A855F7"/>
+            <rect x="14" y="2"  width="10" height="10" rx="2" fill="#8B33F5"/>
+            <rect x="2"  y="14" width="10" height="10" rx="2" fill="#9F3BFF"/>
+            <rect x="14" y="14" width="10" height="10" rx="2" fill="#B46AFF"/>
+        </svg>
+        <span class="logo-text">ThermoShift</span>
+    </div>
+    <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="generator.html" class="nav-link active">Генератор схем</a>
+        <a href="gallery.html" class="nav-link">Галерея</a>
+    </nav>
+</header>
+
+<main class="page">
+    <h1>Генератор схем термомозаики</h1>
+    <p class="page-subtitle">
+        Загрузи изображение, выбери размер сетки и получи пиксельную схему под термомозаику.
+    </p>
+
+    <div class="layout">
+        <!-- Левая панель: управление -->
+        <section class="panel panel-left">
+            <h2>1. Изображение</h2>
+            <label class="field">
+                <span class="field-label">Загрузить файл</span>
+                <input type="file" id="imageInput" accept="image/*" />
+            </label>
+            <div id="imageInfo" class="muted"></div>
+
+            <h2>2. Параметры схемы</h2>
+
+            <label class="field">
+                <span class="field-label">Размер сетки (клеток по стороне)</span>
+                <select id="gridSize">
+                    <option value="16">16 × 16 (микро)</option>
+                    <option value="29" selected>29 × 29 (чиби)</option>
+                    <option value="32">32 × 32</option>
+                    <option value="48">48 × 48</option>
+                </select>
+            </label>
+
+            <label class="field">
+                <span class="field-label">Палитра бусин</span>
+                <select id="paletteSelect">
+                    <option value="hama">Hama MIDI</option>
+                    <option value="perler">Perler</option>
+                    <option value="artkal">Artkal S</option>
+                </select>
+            </label>
+
+            <label class="field">
+                <span class="field-label">Стиль</span>
+                <select id="stylePreset">
+                    <option value="default" selected>Классический пиксель-арт</option>
+                    <option value="anime">Аниме / чиби</option>
+                    <option value="purple">Фиолетовая Смена (фиолетовый акцент)</option>
+                </select>
+            </label>
+
+            <button id="generateBtn" class="btn btn-primary btn-full">
+                Сгенерировать схему
+            </button>
+
+            <div class="divider"></div>
+
+            <h2>3. Экспорт</h2>
+            <button id="downloadPngBtn" class="btn btn-secondary btn-full" disabled>
+                Скачать как PNG
+            </button>
+            <button id="downloadPdfBtn" class="btn btn-secondary btn-full" disabled>
+                Скачать как PDF
+            </button>
+
+            <p class="muted small">
+                Поддержка палитр Hama / Perler / Artkal — в процессе расширения. 
+                Сейчас используется палитра с реальными HEX цветами бусин.
+            </p>
+        </section>
+
+        <!-- Правая панель: предпросмотр -->
+        <section class="panel panel-right">
+            <h2>Превью схемы</h2>
+            <div class="preview-wrapper">
+                <canvas id="previewCanvas" width="512" height="512"></canvas>
+                <div id="previewPlaceholder" class="preview-placeholder">
+                    Загрузка изображения и генерация схемы отобразятся здесь.
+                </div>
+            </div>
+
+            <h3>Сетка и информация</h3>
+            <div id="gridInfo" class="muted"></div>
+
+            <h3>Легенда цветов</h3>
+            <div id="legend" class="legend"></div>
+        </section>
+    </div>
+
+    <!-- Скрытый канвас для внутренних вычислений -->
+    <canvas id="sourceCanvas" style="display:none;"></canvas>
+</main>
+
+<footer class="site-footer">
+    <p>© <span id="year"></span> ThermoShift · генератор схем термомозаики</p>
+</footer>
+
+<!-- jsPDF из CDN для экспорта в PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        integrity="sha512-/FqXbdc0GqZ2a6U/yoQSsW8dSvmT+noFjKq9aFqvW4l9tXQMx31qXc+Zk3LbKct5vDYZJECszO2Y8VqkQktzfg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script src="js/palettes.js"></script>
+<script src="js/generator.js"></script>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

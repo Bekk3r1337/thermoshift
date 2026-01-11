@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>ThermoShift — генератор термомозаики</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+    <div class="logo">
+     <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2"  y="2"  width="10" height="10" rx="2" fill="#A855F7"/>
+  <rect x="14" y="2"  width="10" height="10" rx="2" fill="#8B33F5"/>
+  <rect x="2"  y="14" width="10" height="10" rx="2" fill="#9F3BFF"/>
+  <rect x="14" y="14" width="10" height="10" rx="2" fill="#B46AFF"/>
+</svg>
+
+        <span class="logo-text">ThermoShift</span>
+    </div>
+    <nav class="nav">
+        <a href="index.html" class="nav-link active">Главная</a>
+        <a href="generator.html" class="nav-link">Генератор схем</a>
+        <a href="gallery.html" class="nav-link">Галерея</a>
+    </nav>
+</header>
+
+<main class="page home-page">
+    <div class="hero">
+        <div class="hero-left">
+            <h1>ThermoShift — генератор термомозаики</h1>
+
+            <p class="hero-desc">
+                Загружай картинку → получай готовую схему под Hama / Perler / Artkal. <br>
+                Всё работает прямо в браузере. Аниме-стиль, Мику, Фиолетовая Смена — из любого изображения.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="generator.html" class="btn btn-primary hero-main-btn">Создать схему</a>
+                <a href="gallery.html" class="btn btn-secondary">Посмотреть галерею</a>
+            </div>
+        </div>
+<div class="examples-block">
+    <h3 class="examples-title">Примеры термоартов</h3>
+
+    <div class="examples-grid">
+
+        <div class="example-card">
+            <img src="images/example_1.png" alt="Мику 29×29">
+            <p>Мику</p>
+        </div>
+
+        <div class="example-card">
+            <img src="images/example_2.png" alt="Коробка Wildberries">
+            <p>Sora</p>
+        </div>
+
+        <div class="example-card">
+            <img src="images/example_3.png" alt="Чиби-арт">
+            <p>Президент</p>
+        </div>
+
+    </div>
+</div>
+        <div class="hero-right">
+            <div class="hero-box">
+                <h3>Что умеет ThermoShift?</h3>
+                <ul>
+                    <li>Генерация пиксель-схем из любых картинок</li>
+                    <li>Поддержка реальных палитр Hama / Perler / Artkal</li>
+                    <li>Экспорт в PNG и PDF</li>
+                    <li>Аниме-режим для красивых цветов</li>
+                    <li>Галерея готовых схем</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="submit-block home-submit">
+        <p>Хочешь, чтобы твоя схема оказалась в галерее? Отправь её в Telegram 💜</p>
+        <a href="https://t.me/MrZerrix" target="_blank" class="btn btn-primary">Отправить свою схему</a>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>© <span id="year"></span> ThermoShift · сделано с 💜 в стиле Фиолетовой Смены</p>
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
